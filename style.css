@@ -4410,3 +4410,13 @@ body {
 @media(min-width:701px){.home-title{padding-bottom:23px}}
 
 .title-lead{display:block;color:#282923}
+/* Use the provided reference artwork at native page proportions. */
+.hero{position:relative}.hero-copy{position:relative;z-index:1;width:100%}.hero-art{position:absolute;right:0;top:0;width:50%;height:100%;background:url('assets/home-hero-art.png') center/100% 100% no-repeat;z-index:0}.hero-art>*{display:none}
+.citrus-art{background:url('assets/home-citrus-panel.png') center/100% 100% no-repeat}.citrus-art>*{display:none}
+.fresh-picks{background-image:url('assets/home-fresh-panel.png');background-position:center;background-size:100% 100%;background-repeat:no-repeat}.fresh-picks:not(.is-changed)>.eyebrow,.fresh-picks:not(.is-changed)>.fresh-orange,.fresh-picks:not(.is-changed)>.orange-name,.fresh-picks:not(.is-changed)>.orange-size{visibility:hidden}.fresh-picks:not(.is-changed)>.fresh-controls{opacity:0}.fresh-picks.is-changed{background-image:none}
+.studio-pick{position:relative;padding-left:4.5%;padding-right:7%;grid-template-columns:1fr .79fr;background-image:url('assets/home-still-life.png');background-repeat:no-repeat;background-position:left center;background-size:57% 100%}.studio-pick .still-life{visibility:hidden}.still-life-bowl-hit{position:absolute;z-index:2;left:5%;bottom:19%;width:138px;height:28px;border:0;background:transparent;opacity:0;cursor:pointer}.product-vase{width:114px;height:114px;border-radius:0;margin:10px auto 9px;background:url('assets/home-pick-vase.png') center/contain no-repeat;box-shadow:none}.product-vase:before{display:none}
+@media(max-width:700px){.hero-art{position:relative;inset:auto;width:100%;height:240px}.studio-pick{background-size:100% 44%;background-position:center 15px;padding-left:6%;padding-right:6%;grid-template-columns:1fr}.studio-pick .still-life{height:220px}.still-life-bowl-hit{left:10%;bottom:auto;top:165px}}
+.hero-art{mask-image:linear-gradient(90deg,transparent 0%,#000 12%)}.studio-pick{grid-template-columns:1.35fr 1fr}.pick-card .add-bowl{display:none}
+@media(max-width:700px){.hero-art{mask-image:none}.studio-pick{grid-template-columns:1fr}}
+
+.collection-dots button{background:transparent;border:1px solid #aaa}.collection-dots button.active{background:var(--citrus);border-color:var(--citrus)}
