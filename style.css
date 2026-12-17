@@ -4420,3 +4420,14 @@ body {
 @media(max-width:700px){.hero-art{mask-image:none}.studio-pick{grid-template-columns:1fr}}
 
 .collection-dots button{background:transparent;border:1px solid #aaa}.collection-dots button.active{background:var(--citrus);border-color:var(--citrus)}
+/* Home page details from the supplied PDF reference. */
+body{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-sizing:border-box;background:#e7e6e4}
+.page-shell{width:calc(100% - 60px);max-width:1440px;margin:40px auto 30px;background:#fff;box-shadow:0 15px 45px #0002}
+.main-nav a,.book-link,.bag-trigger{font-size:10px}
+.journal-story .journal-meta{color:#282923}
+.newsletter{background-color:#eef1f3;background-image:url('assets/home-newsletter-flower.png');background-repeat:no-repeat;background-size:80px 130px;background-position:right 48px center;min-height:230px}
+.newsletter .flower{display:none}
+.newsletter>div{max-width:calc(100% - 100px)}
+.newsletter h2{font-size:15px;white-space:nowrap}
+.visit-newsletter{grid-template-columns:.78fr 1fr}
+@media(max-width:700px){.page-shell{width:100%;margin:0;box-shadow:none}.newsletter{background-position:right 14px center;background-size:56px 91px}.newsletter>div{max-width:calc(100% - 65px)}.newsletter h2{white-space:normal}}
