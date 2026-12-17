@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
 
 @theme {
-    --color-citrus: #e98439;
+    --color-citrus: #f7862c;
     --color-mist: #eef1ef;
     --color-sand: #f7f4ee;
     --color-ink: #282923;
@@ -10,7 +10,7 @@
 }
 
 :root {
-    --citrus: #e98439;
+    --citrus: #f7862c;
     --mist: #eef1ef;
     --sand: #f7f4ee;
     --ink: #282923;
@@ -4402,3 +4402,11 @@ body {
 @media(min-width:701px){.experience-section{padding-top:60px;padding-bottom:56px}.experience-title{margin-bottom:35px}.faq-section{width:100%;max-width:none;padding:55px 4.5% 80px;grid-template-columns:34% 66%}}
 
 .reveal{opacity:1;transform:none}.reveal.visible{opacity:1;transform:none}@keyframes field-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}.shake{animation:field-shake .28s ease}
+
+/* Final color and spacing alignment from the supplied reference captures */
+.testimonial{background:#ff9a4a}.fresh-picks,.journal-orange,.studio-seconds>div:first-child{background:#ff9a4a}
+.hero-copy{align-self:start}.hero-copy .greeting{margin-top:17px}.hero-copy h2{margin-top:43px}.finish-select{margin:18px 0 23px}.hero-copy .muted{margin-bottom:28px}
+.slider-dots{left:65%}.product-card-content h3{text-transform:uppercase}
+@media(min-width:701px){.home-title{padding-bottom:23px}}
+
+.title-lead{display:block;color:#282923}
