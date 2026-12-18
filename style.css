@@ -4585,4 +4585,5 @@ body{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-sizing:border
     .hours-card{width:calc(100% - 1px);height:378px;margin-left:1px;padding:27px 24px 24px 25px}
     .hours-title .open-status{padding-inline:22.5px}
     .hours-card .studio-address{margin-top:15px}
+    .hours-card .hours-list li{border-bottom-color:#eef1f3}
 }
