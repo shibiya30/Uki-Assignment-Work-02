@@ -1,9 +1,7 @@
 (() => {
   const { $, $$, money }=window.Citra, form=$('.booking-form');
   const experiences={'Studio visit':0,'Pottery for two':90,'Styling session':35};
-  const now=new Date(), day=now.getDay(), hour=now.getHours(), openDays=[0,4,5,6], isOpen=openDays.includes(day)&&hour>=10&&hour<18;
-  $(`.hours-list [data-day="${day}"]`)?.classList.add('today');
-  const status=$('.open-status');if(status){if(isOpen){const closing=18-hour<=1?' · closing soon':' · closes at 6pm';status.textContent=`● OPEN`;status.classList.add('open');$('.next-opening').textContent=closing.replace(' · ','');}else{const next=openDays.includes(day)&&hour<10?'today at 10am':'Thursday at 10am';status.textContent=`● CLOSED`;status.classList.add('closed');$('.next-opening').textContent=`Opens ${next}`;}}
+  const now=new Date();
   $$('.experience-card').forEach(card=>card.addEventListener('click',()=>{const experience=card.dataset.experience;form.elements.experience.value=experience;form.elements.guests.value=experience==='Pottery for two'?'2':'1';$$('.experience-card').forEach(item=>item.classList.toggle('selected',item===card));updateTotal();$('#booking').scrollIntoView({behavior:'smooth'});}));
   const todayLocal=()=>{const date=new Date();date.setMinutes(date.getMinutes()-date.getTimezoneOffset());return date.toISOString().slice(0,10);};form.elements.date.min=todayLocal();
   function updateTimeOptions(){const selected=form.elements.date.value,isToday=selected===todayLocal();[...form.elements.time.options].forEach(option=>{if(!option.value)return;const [h,m]=option.value.split(':').map(Number);option.disabled=isToday&&(h<now.getHours()||(h===now.getHours()&&m<=now.getMinutes()));});if(form.elements.time.selectedOptions[0]?.disabled)form.elements.time.value='';}
