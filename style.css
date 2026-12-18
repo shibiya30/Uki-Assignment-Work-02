@@ -17,10 +17,13 @@
     --muted: #85857e;
     --line: #e7e3dc;
     --serif: 'Playfair Display', Georgia, serif;
+
     --sans: 'DM Sans', Arial, sans-serif
 }
 
 * {
+    margin:0;
+    padding: 0;
     box-sizing: border-box
 }
 
@@ -4431,3 +4434,136 @@ body{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-sizing:border
 .newsletter h2{font-size:15px;white-space:nowrap}
 .visit-newsletter{grid-template-columns:.78fr 1fr}
 @media(max-width:700px){.page-shell{width:100%;margin:0;box-shadow:none}.newsletter{background-position:right 14px center;background-size:56px 91px}.newsletter>div{max-width:calc(100% - 65px)}.newsletter h2{white-space:normal}}
+
+/* Shop, modal and shared bag details from the supplied state references. */
+.bag-drawer{width:min(384px,100vw);padding:0;box-shadow:-12px 0 30px #00000012}
+.drawer-heading{min-height:72px;padding:0 24px;flex:none}
+.drawer-heading h2{font:17px var(--serif);letter-spacing:1.8px}
+.drawer-count{color:var(--citrus)}
+.drawer-close{font-size:18px;color:#999}
+.shipping-copy{margin:17px 24px 9px;font-size:10px}
+.shipping-copy strong{color:var(--citrus)}
+.shipping-track{height:6px;margin:0 24px 15px;border-radius:6px}
+.bag-items{padding:0 24px}
+.bag-row{grid-template-columns:64px minmax(0,1fr) 42px;gap:16px;padding:15px 0;align-items:start}
+.bag-thumb{width:64px;height:64px;border-radius:3px}
+.bag-thumb span{width:32px;height:32px;border-radius:50%;background:#ca8955;box-shadow:0 4px 8px #84634b25}
+.bag-thumb[data-shape="column"] span,.bag-thumb[data-shape="candle"] span{background:#edb696}
+.bag-thumb[data-shape="moon"] span,.bag-thumb[data-shape="olive"] span{background:#e8e6e2}
+.bag-thumb[data-shape="bowl"] span,.bag-thumb[data-shape="dish"] span,.bag-thumb[data-shape="cup"] span{background:#e9e5df}
+.bag-item-info h3{font:12px var(--serif);text-transform:uppercase;margin:2px 0 7px}
+.bag-item-info p{font-size:8px;letter-spacing:1.7px;color:#aaa;margin:0 0 9px}
+.bag-qty{gap:0;border:1px solid #e0e3e5;width:max-content}
+.bag-qty button{border:0;width:26px;height:27px}
+.bag-qty span{font-size:10px;min-width:24px;text-align:center}
+.bag-item-total{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;min-height:74px}
+.bag-item-total strong{font:14px var(--serif);color:var(--citrus)}
+.remove-item{font:16px Arial,sans-serif;padding:0 0 8px}
+.bag-bottom{padding:25px 24px 22px;flex:none}
+.subtotal{align-items:center;margin-bottom:19px;color:#999;font-size:9px}
+.subtotal strong{font:20px var(--serif);color:var(--citrus)}
+.bag-bottom>.checkout{height:40px}
+.continue-shopping{display:block;width:100%;border:0;background:none;padding:13px 0 0;color:#999;font-size:8px;letter-spacing:1.7px;cursor:pointer}
+.drawer-backdrop.open{background:#17171466}
+.quick-view{width:min(768px,92vw);grid-template-columns:1fr 1fr}
+.quick-art{min-height:380px}
+.quick-info{position:relative;padding:32px}
+.quick-info .quick-category{font-size:9px;letter-spacing:1.7px}
+.quick-rating{position:absolute;right:32px;top:35px;color:var(--citrus)}
+.quick-info h2{font:22px var(--serif);text-transform:uppercase;margin:8px 0 10px}
+.quick-price{font-size:23px}
+.quick-description{line-height:1.65;margin:16px 0}
+.quick-info dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0;margin:18px 0 26px}
+.quick-info dl div{display:block;background:#f5f6f7;padding:12px}
+.quick-info dt{font-size:8px;letter-spacing:1.5px;margin-bottom:6px}
+.quick-info dd{font-size:10px}
+.quick-actions{gap:12px}
+.quick-actions .quantity-control{border:1px solid #dfe2e4;gap:0}
+.quick-actions .quantity-control button{width:34px;height:40px;border:0}
+.quick-actions .quantity-control span{min-width:34px;font-size:12px}
+.quick-actions>.button{height:40px}
+.quick-wish{position:absolute;right:32px;bottom:32px;width:40px;height:40px;border:1px solid #e0e3e5;background:white;color:var(--citrus);font-size:0;margin:0}
+.quick-wish::after{content:'♡';font-size:18px}
+.quick-wish:not(:empty){letter-spacing:0}
+.quick-view .quick-info{padding-bottom:78px}
+@media(max-width:700px){
+ .site-header{height:92px;flex-wrap:wrap;padding:0 24px;gap:0}
+ .brand-name{display:none}
+ .brand-mark{width:64px;height:44px}
+ .menu-toggle{order:3;margin-left:16px;width:36px;height:36px;border:1px solid #e1e3e5;font-size:18px;color:#555}
+ .header-actions{margin-left:auto}
+ .bag-trigger{padding:8px 12px}
+ .site-header:has(.main-nav.open){height:auto;min-height:92px;padding-top:24px;padding-bottom:0}
+ .main-nav{position:static;order:4;display:none;flex:0 0 calc(100% + 48px);margin:24px -24px 0;background:#f5f6f7;padding:15px 24px;box-shadow:none}
+ .main-nav.open{display:flex}
+ .main-nav a{padding:11px 0;border:0}
+ .quick-view{width:min(460px,94vw);max-height:90vh;overflow:auto;grid-template-columns:1fr}
+ .quick-view{height:auto;grid-template-rows:auto auto}
+ .quick-art{min-height:210px}
+ .quick-info{padding:24px}
+ .quick-rating{right:24px;top:27px}
+ .quick-wish{right:24px;bottom:24px}
+}
+.booking-entry{position:relative;border:1px solid #ff9a4a;border-radius:6px;padding:16px;margin:0 0 15px}
+.booking-entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.booking-entry-head strong{font:700 9px var(--sans);letter-spacing:1.6px;color:var(--citrus);text-transform:uppercase}
+.booking-entry-head b{background:var(--citrus);color:#fff;padding:4px 8px;font:700 9px var(--sans)}
+.booking-entry h3{font:14px var(--serif);margin:8px 0}
+.booking-entry p{font-size:10px;color:#929292;margin:0 0 10px}
+.booking-entry button{font-size:8px;letter-spacing:1.5px;color:#999}
+.booking-flower{width:60px;height:130px;font-size:0;right:17%;top:37%;color:var(--citrus);transform:none}
+.booking-count{min-width:23px;text-align:center}
+@media(max-width:700px){.booking-flower{right:10%;top:25%}}
+.shop-grid-wrap>.product-grid{padding-top:0}
+.product-card-shop{height:380px;display:flex;flex-direction:column}
+.product-card-art{flex:0 0 192px;height:192px;background-color:#eef1f3;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.product-card-art .product-object,.product-card-art .product-shadow{display:none}
+.product-card-art[data-shape="set"]::after{display:none}
+.product-badge{color:#74808a;font-size:8px;letter-spacing:.8px;border:1px solid #e5e7e8}
+.product-card-art[data-product="amber-bud-vase"]{background-image:url('assets/shop-amber-bud-vase.png')}
+.product-card-art[data-product="chalk-moon-vase"]{background-image:url('assets/shop-chalk-moon-vase.png')}
+.product-card-art[data-product="peach-column-vase"]{background-image:url('assets/shop-peach-column-vase.png')}
+.product-card-art[data-product="citrus-fruit-bowl"]{background-image:url('assets/shop-citrus-fruit-bowl.png')}
+.product-card-art[data-product="morning-cup"]{background-image:url('assets/shop-morning-cup.png')}
+.product-card-art[data-product="trinket-dish"]{background-image:url('assets/shop-trinket-dish.png')}
+.product-card-art[data-product="golden-hour-candle"]{background-image:url('assets/shop-golden-hour-candle.png')}
+.product-card-art[data-product="orange-peel-tin"]{background-image:url('assets/shop-orange-peel-tin.png')}
+.product-card-art[data-product="dried-pampas-bundle"]{background-image:url('assets/shop-dried-pampas-bundle.png')}
+.product-card-art[data-product="olive-stem-bunch"]{background-image:url('assets/shop-olive-stem-bunch.png')}
+.product-card-art[data-product="dried-citrus-garland"]{background-image:url('assets/shop-dried-citrus-garland.png')}
+.product-card-art[data-product="morning-set"]{background-image:url('assets/shop-morning-set.png')}
+.product-card-content{flex:1;display:flex;flex-direction:column;padding:19px 20px 15px}
+.product-card-content>p{font-size:11px;line-height:1.65;min-height:36px}
+.product-card-actions{margin-top:auto;align-items:center}
+.product-card-actions button{flex:none;width:58px;height:31px;padding:0;font-size:8px}
+.product-card-actions button:first-of-type{border:0}
+.product-card-actions button:last-of-type{border:0}
+.quick-art .product-card-art{width:100%;height:100%;min-height:380px;background-size:auto 193px;background-position:center;background-repeat:no-repeat}
+.quick-view{height:380px}
+.quick-view{grid-template-rows:minmax(0,380px)}
+.quick-view .quick-info{min-height:0;overflow:visible}
+.quick-rating{right:76px}
+.quick-view .quick-wish{bottom:34px}
+.quick-close{width:38px;height:38px;right:12px;top:12px;border:1px solid #dfe2e4;border-radius:3px;background:#fff;font:18px/1 var(--sans);color:#687078;display:grid;place-items:center}
+.quick-view .quick-info dl{margin-bottom:44px}
+.quick-view .quick-wish{bottom:27px}
+.quick-art .product-card-art{height:380px;min-height:380px;border-radius:0;background-size:100% 100%;background-position:center}
+.quick-art .product-card-art[data-product="amber-bud-vase"]{background-image:url('assets/quick-amber-bud-vase.png')}
+.quick-art .product-card-art[data-product="chalk-moon-vase"]{background-image:url('assets/quick-chalk-moon-vase.png')}
+.quick-art .product-card-art[data-product="peach-column-vase"]{background-image:url('assets/quick-peach-column-vase.png')}
+.quick-art .product-card-art[data-product="citrus-fruit-bowl"]{background-image:url('assets/quick-citrus-fruit-bowl.png')}
+.quick-art .product-card-art[data-product="morning-cup"]{background-image:url('assets/quick-morning-cup.png')}
+.quick-art .product-card-art[data-product="trinket-dish"]{background-image:url('assets/quick-trinket-dish.png')}
+.quick-art .product-card-art[data-product="golden-hour-candle"]{background-image:url('assets/quick-golden-hour-candle.png')}
+.quick-art .product-card-art[data-product="orange-peel-tin"]{background-image:url('assets/quick-orange-peel-tin.png')}
+.quick-art .product-card-art[data-product="dried-pampas-bundle"]{background-image:url('assets/quick-dried-pampas-bundle.png')}
+.quick-art .product-card-art[data-product="olive-stem-bunch"]{background-image:url('assets/quick-olive-stem-bunch.png')}
+.quick-art .product-card-art[data-product="dried-citrus-garland"]{background-image:url('assets/quick-dried-citrus-garland.png')}
+.quick-art .product-card-art[data-product="morning-set"]{background-image:url('assets/quick-morning-set.png')}
+.studio-hero-inner{grid-template-columns:1.36fr 1fr}
+.booking-list>.muted{min-height:82px;display:grid;place-items:center;padding:16px;font-size:11px}
+@media(max-width:900px){.product-card-shop{height:380px}}
+.quick-view .quick-info{height:380px;min-height:0;overflow:visible}
+.quick-view .quick-wish{bottom:34px}
+@media(max-width:700px){.product-card-shop{height:365px}.product-card-art{flex-basis:155px;height:155px}.quick-art .product-card-art{height:210px;min-height:210px;background-size:100% 100%}.quick-view .quick-info{height:auto}.studio-hero-inner{grid-template-columns:1fr}}
+@media(max-width:700px){.home-title{min-height:160px;padding:28px 5% 20px}.home-title h1{max-width:400px;line-height:1.35}}
