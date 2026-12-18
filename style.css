@@ -16,7 +16,7 @@
     --ink: #282923;
     --muted: #85857e;
     --line: #e7e3dc;
-    --serif: 'Playfair Display', Georgia, serif;
+    --serif:  Georgia, serif;
 
     --sans: 'DM Sans', Arial, sans-serif
 }
@@ -4579,3 +4579,10 @@ body{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-sizing:border
 .look-art>*{display:none}
 .look-card .button{margin-top:16px;background:#ffead9;color:var(--citrus);border:0}
 @media(max-width:700px){.journal{grid-template-columns:1fr}.look-card{align-self:stretch;height:auto}.look-product{width:100%}}
+
+/* Match the desktop Opening Hours card frame and status pill to the Studio reference. */
+@media(min-width:901px){
+    .hours-card{width:calc(100% - 1px);height:378px;margin-left:1px;padding:27px 24px 24px 25px}
+    .hours-title .open-status{padding-inline:22.5px}
+    .hours-card .studio-address{margin-top:15px}
+}
