@@ -84,14 +84,7 @@
                                     <option>Studio visit</option>
                                     <option>Pottery for two</option>
                                     <option>Styling session</option>
-                                </select><small></small></label><label>GUESTS *<select name="guests">
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                </select><small></small></label><label>DATE *<input name="date"
+                </select><small></small></label><label>GUESTS *<input name="guests" type="number" min="1" max="6" value="1"><small></small></label><label>DATE *<input name="date"
                                     type="date"><small></small></label><label>TIME *<select name="time">
                                     <option value="">Choose a time...</option>
                                     <option>10:00</option>
@@ -112,7 +105,7 @@
             </div>
             <aside class="saved-bookings">
                 <h2>YOUR BOOKINGS <span class="booking-count">0</span></h2>
-                <div class="booking-list"></div><span class="booking-flower">♧</span>
+                <div class="booking-list"></div><svg class="booking-flower" viewBox="0 0 60 130" aria-hidden="true"><path d="M30 125V24m0 72C15 86 8 77 5 62c14 4 22 12 25 24m0-18c14-7 20-17 22-31-13 6-20 16-22 31m0-20c-10-11-13-22-10-36 9 10 13 21 10 36m0 3c12-9 17-20 16-34-11 8-16 19-16 34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </aside>
         </section>
         <section class="faq-section wrap" id="faq">
@@ -150,18 +143,16 @@
     <div class="drawer-backdrop"></div>
     <aside class="bag-drawer" aria-label="Shopping bag" aria-hidden="true">
         <div class="drawer-heading">
-            <div>
-                <p class="eyebrow">YOUR SELECTION</p>
-                <h2>SHOPPING BAG</h2>
-            </div><button class="drawer-close" aria-label="Close bag">×</button>
+            <h2>YOUR BAG <span class="drawer-count">( <span class="bag-count">0</span> )</span></h2>
+            <button class="drawer-close" aria-label="Close bag">×</button>
         </div>
         <p class="shipping-copy"></p>
         <div class="shipping-track"><span></span></div>
         <div class="bag-items"></div>
         <div class="bag-bottom">
             <div class="subtotal"><span>SUBTOTAL</span><strong></strong></div>
-            <p>Shipping and taxes calculated at checkout.</p><button class="button button-orange checkout">CHECK
-                OUT</button>
+            <button class="button button-orange checkout">CHECKOUT</button>
+            <button class="continue-shopping">CONTINUE SHOPPING</button>
         </div>
     </aside>
     <div class="toast" role="status" aria-live="polite"></div><button class="back-top"

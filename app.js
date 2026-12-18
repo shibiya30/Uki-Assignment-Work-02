@@ -24,10 +24,10 @@
     const bag=getBag(), count=bag.reduce((n,item)=>n+item.qty,0), subtotal=bag.reduce((n,item)=>n+item.price*item.qty,0);
     $$('.bag-count').forEach(el=>el.textContent=count);
     const host=$('.bag-items'); if(!host)return;
-    host.innerHTML=bag.length?bag.map(item=>`<article class="bag-row"><div class="bag-thumb">◯</div><div><h3>${item.name}</h3><p>${money(item.price)}</p><div class="bag-qty"><button data-bag="minus" data-id="${item.id}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button data-bag="plus" data-id="${item.id}" aria-label="Increase quantity">+</button></div></div><div><strong>${money(item.price*item.qty)}</strong><button class="remove-item" data-bag="remove" data-id="${item.id}">REMOVE</button></div></article>`).join(''):'<p class="muted">Your bag is waiting for something lovely.</p>';
+    host.innerHTML=bag.length?bag.map(item=>{const product=products.find(row=>row.id===item.id);return `<article class="bag-row"><div class="bag-thumb" data-shape="${product?.shape||''}"><span></span></div><div class="bag-item-info"><h3>${item.name}</h3><p>${(product?.category||'').toUpperCase()}</p><div class="bag-qty"><button data-bag="minus" data-id="${item.id}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button data-bag="plus" data-id="${item.id}" aria-label="Increase quantity">+</button></div></div><div class="bag-item-total"><button class="remove-item" data-bag="remove" data-id="${item.id}" aria-label="Remove ${item.name}">×</button><strong>${money(item.price*item.qty)}</strong></div></article>`;}).join(''):'<p class="muted">Your bag is waiting for something lovely.</p>';
     const sum=$('.subtotal strong'); if(sum)sum.textContent=money(subtotal);
     const progress=$('.shipping-track span');if(progress)progress.style.width=`${Math.min(subtotal/80*100,100)}%`;
-    const ship=$('.shipping-copy');if(ship)ship.textContent=subtotal>=80?'You’ve unlocked free shipping.':`You’re ${money(80-subtotal)} away from free shipping.`;
+    const ship=$('.shipping-copy');if(ship)ship.innerHTML=subtotal>=80?'<strong>Yay!</strong> Your order ships free.':`You’re ${money(80-subtotal)} away from free shipping.`;
   }
   function add(id,qty=1){const product=products.find(item=>item.id===id);if(!product)return;const bag=getBag(),existing=bag.find(item=>item.id===id);if(existing)existing.qty+=qty;else bag.push({id:product.id,name:product.name,price:product.price,qty});saveBag(bag);Citra.toast(`${product.name} added to your bag`);}
   window.Citra.add=add;
@@ -36,7 +36,7 @@
   document.addEventListener('click',event=>{
     const addButton=event.target.closest('[data-add]');if(addButton){event.preventDefault();add(addButton.dataset.add);return;}
     if(event.target.closest('.bag-trigger'))openBag();
-    if(event.target.closest('.drawer-close')||event.target.classList.contains('drawer-backdrop'))closeBag();
+    if(event.target.closest('.drawer-close')||event.target.closest('.continue-shopping')||event.target.classList.contains('drawer-backdrop'))closeBag();
     const bagAction=event.target.closest('[data-bag]');if(bagAction){const bag=getBag(),item=bag.find(row=>row.id===bagAction.dataset.id);if(!item)return;if(bagAction.dataset.bag==='remove')saveBag(bag.filter(row=>row.id!==item.id));else{item.qty+=bagAction.dataset.bag==='plus'?1:-1;saveBag(bag.filter(row=>row.qty>0));}return;}
     if(event.target.closest('.checkout')){if(!getBag().length){Citra.toast('Your bag is empty');return;}saveBag([]);closeBag();Citra.toast(`Thank you — order #C${Math.floor(10000+Math.random()*90000)} placed`);}
   });
